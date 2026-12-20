@@ -4,25 +4,17 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { BehaviorSubject, Observable, combineLatest, map, switchMap, throwError } from 'rxjs';
 
 import { CountriesService, withLoadState } from '../../countries.service';
-import { CountryDetail, CountryReference, LoadState } from '../../models/country.model';
-
-export const MAX_BORDER_COUNTRIES = 8;
+import { CountryDetail, LoadState } from '../../models/country.model';
 
 export interface CountryDetailView {
   country: CountryDetail;
   languages: string;
-  topLevelDomain: string;
-  borders: CountryReference[];
 }
 
 export function toDetailView(country: CountryDetail): CountryDetailView {
   return {
     country,
     languages: country.languages.map((language) => language.name).join(', ') || 'N/A',
-    topLevelDomain: `.${country.code.toLowerCase()}`,
-    borders: country.continent.countries
-      .filter((neighbour) => neighbour.code !== country.code)
-      .slice(0, MAX_BORDER_COUNTRIES),
   };
 }
 

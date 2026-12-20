@@ -31,7 +31,8 @@ export class RegionFilterComponent {
 
   protected readonly open = signal(false);
   protected readonly selectedLabel = computed(
-    () => this.regions().find((region) => region.code === this.value())?.name ?? 'Filter by Region',
+    () =>
+      this.regions().find((region) => region.code === this.value())?.name ?? 'Filter by Continent',
   );
 
   toggle(): void {

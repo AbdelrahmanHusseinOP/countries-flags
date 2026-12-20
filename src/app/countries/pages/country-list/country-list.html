@@ -19,9 +19,9 @@
       @case ('loaded') {
         @if (state.data.length) {
           <ul class="country-list__grid">
-            @for (country of state.data; track country.code; let i = $index) {
+            @for (country of state.data; track country.code) {
               <li>
-                <app-country-card [country]="country" [eager]="i < 8" />
+                <app-country-card [country]="country" />
               </li>
             }
           </ul>

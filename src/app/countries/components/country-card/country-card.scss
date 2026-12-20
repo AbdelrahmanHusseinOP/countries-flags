@@ -19,15 +19,12 @@
   }
 
   &__flag {
+    display: grid;
+    place-items: center;
     aspect-ratio: 264 / 160;
+    font-size: 6rem;
+    line-height: 1;
     background: var(--color-background);
-
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
   }
 
   &__body {

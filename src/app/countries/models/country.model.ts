@@ -18,16 +18,9 @@ export interface CountrySummary {
   continent: Continent;
 }
 
-export interface CountryReference {
-  code: string;
-  name: string;
-}
-
-export interface CountryDetail extends Omit<CountrySummary, 'continent'> {
+export interface CountryDetail extends CountrySummary {
   native: string;
-  awsRegion: string;
   languages: Language[];
-  continent: Continent & { countries: CountryReference[] };
 }
 
 export interface CountriesQueryResult {

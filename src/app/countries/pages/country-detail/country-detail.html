@@ -24,16 +24,12 @@
         @let view = state.data;
         @let c = view.country;
         <article class="detail__content">
-          <img
-            class="detail__flag"
-            [src]="c.code | flagUrl: 640"
-            [alt]="'Flag of ' + c.name"
-            width="560"
-            height="400"
-          />
+          <div class="detail__flag" role="img" [attr.aria-label]="'Flag of ' + c.name">
+            {{ c.emoji }}
+          </div>
 
           <div class="detail__info">
-            <h1 class="detail__title">{{ c.emoji }} {{ c.name }}</h1>
+            <h1 class="detail__title">{{ c.name }}</h1>
 
             <div class="detail__columns">
               <dl class="detail__facts">
@@ -42,29 +38,19 @@
                   <dd>{{ c.native || 'N/A' }}</dd>
                 </div>
                 <div>
-                  <dt>Phone:</dt>
-                  <dd>{{ c.phone | phoneCode }}</dd>
-                </div>
-                <div>
-                  <dt>Region:</dt>
-                  <dd>{{ c.continent.name }}</dd>
-                </div>
-                @if (c.awsRegion) {
-                  <div>
-                    <dt>Sub Region:</dt>
-                    <dd>{{ c.awsRegion }}</dd>
-                  </div>
-                }
-                <div>
                   <dt>Capital:</dt>
                   <dd>{{ c.capital || 'N/A' }}</dd>
+                </div>
+                <div>
+                  <dt>Continent:</dt>
+                  <dd>{{ c.continent.name }}</dd>
                 </div>
               </dl>
 
               <dl class="detail__facts">
                 <div>
-                  <dt>Top Level Domain:</dt>
-                  <dd>{{ view.topLevelDomain }}</dd>
+                  <dt>Phone:</dt>
+                  <dd>{{ c.phone | phoneCode }}</dd>
                 </div>
                 <div>
                   <dt>Currencies:</dt>
@@ -76,21 +62,6 @@
                 </div>
               </dl>
             </div>
-
-            @if (view.borders.length) {
-              <div class="detail__borders">
-                <h2 class="detail__borders-title">Border Countries:</h2>
-                <ul class="detail__chips">
-                  @for (border of view.borders; track border.code) {
-                    <li>
-                      <a class="button button--small" [routerLink]="['/', border.code]">
-                        {{ border.name }}
-                      </a>
-                    </li>
-                  }
-                </ul>
-              </div>
-            }
           </div>
         </article>
       }

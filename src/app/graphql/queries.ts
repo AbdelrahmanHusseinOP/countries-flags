@@ -34,7 +34,6 @@ export const GET_COUNTRY = gql<CountryQueryResult, CountryQueryVariables>`
       emoji
       currency
       phone
-      awsRegion
       languages {
         code
         name
@@ -42,10 +41,6 @@ export const GET_COUNTRY = gql<CountryQueryResult, CountryQueryVariables>`
       continent {
         code
         name
-        countries {
-          code
-          name
-        }
       }
     }
   }

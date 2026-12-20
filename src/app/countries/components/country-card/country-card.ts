@@ -11,5 +11,4 @@ import { CountrySummary } from '../../models/country.model';
 })
 export class CountryCardComponent {
   readonly country = input.required<CountrySummary>();
-  readonly eager = input(false);
 }

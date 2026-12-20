@@ -25,10 +25,13 @@
   }
 
   &__flag {
+    display: grid;
+    place-items: center;
     width: 100%;
-    height: auto;
     aspect-ratio: 560 / 400;
-    object-fit: cover;
+    font-size: clamp(8rem, 20vw, 16rem);
+    line-height: 1;
+    background: var(--color-element);
     border-radius: 5px;
     box-shadow: var(--shadow);
   }
@@ -71,35 +74,5 @@
       margin: 0;
       font-weight: 300;
     }
-  }
-
-  &__borders {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-top: 2.5rem;
-
-    @media (min-width: 1024px) {
-      flex-direction: row;
-      align-items: flex-start;
-      margin-top: 4.25rem;
-    }
-  }
-
-  &__borders-title {
-    flex-shrink: 0;
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 28px;
-  }
-
-  &__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 }

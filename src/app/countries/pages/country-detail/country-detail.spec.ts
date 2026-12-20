@@ -1,36 +1,27 @@
 import { CountryDetail } from '../../models/country.model';
-import { MAX_BORDER_COUNTRIES, toDetailView } from './country-detail';
+import { toDetailView } from './country-detail';
 
 describe('toDetailView', () => {
-  const neighbours = Array.from({ length: 12 }, (_, i) => ({
-    code: `C${i}`,
-    name: `Country ${i}`,
-  }));
   const country: CountryDetail = {
-    code: 'C0',
-    name: 'Country 0',
-    native: 'Native',
-    capital: 'Capital',
-    emoji: '',
+    code: 'DE',
+    name: 'Germany',
+    native: 'Deutschland',
+    capital: 'Berlin',
+    emoji: '🇩🇪',
     currency: 'EUR',
     phone: '49',
-    awsRegion: 'eu-central-1',
     languages: [
       { code: 'de', name: 'German' },
       { code: 'en', name: 'English' },
     ],
-    continent: { code: 'EU', name: 'Europe', countries: neighbours },
+    continent: { code: 'EU', name: 'Europe' },
   };
 
-  it('derives the languages list and top level domain', () => {
-    const view = toDetailView(country);
-    expect(view.languages).toBe('German, English');
-    expect(view.topLevelDomain).toBe('.c0');
+  it('joins the language names returned by the API', () => {
+    expect(toDetailView(country).languages).toBe('German, English');
   });
 
-  it('excludes the country itself and caps border countries', () => {
-    const view = toDetailView(country);
-    expect(view.borders).toHaveLength(MAX_BORDER_COUNTRIES);
-    expect(view.borders.some((b) => b.code === 'C0')).toBe(false);
+  it('falls back to N/A when the API returns no languages', () => {
+    expect(toDetailView({ ...country, languages: [] }).languages).toBe('N/A');
   });
 });
