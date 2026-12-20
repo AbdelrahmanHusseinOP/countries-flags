@@ -1,0 +1,99 @@
+<section class="container detail">
+  <button type="button" class="button detail__back" (click)="goBack()">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M19 12H5m6-6-6 6 6 6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+    </svg>
+    Back
+  </button>
+
+  @if (state$ | async; as state) {
+    @switch (state.status) {
+      @case ('loading') {
+        <app-loader label="Loading country..." />
+      }
+      @case ('error') {
+        <app-error-state [message]="state.message" (retry)="reload()" />
+      }
+      @case ('loaded') {
+        @let view = state.data;
+        @let c = view.country;
+        <article class="detail__content">
+          <img
+            class="detail__flag"
+            [src]="c.code | flagUrl: 640"
+            [alt]="'Flag of ' + c.name"
+            width="560"
+            height="400"
+          />
+
+          <div class="detail__info">
+            <h1 class="detail__title">{{ c.emoji }} {{ c.name }}</h1>
+
+            <div class="detail__columns">
+              <dl class="detail__facts">
+                <div>
+                  <dt>Native Name:</dt>
+                  <dd>{{ c.native || 'N/A' }}</dd>
+                </div>
+                <div>
+                  <dt>Phone:</dt>
+                  <dd>{{ c.phone | phoneCode }}</dd>
+                </div>
+                <div>
+                  <dt>Region:</dt>
+                  <dd>{{ c.continent.name }}</dd>
+                </div>
+                @if (c.awsRegion) {
+                  <div>
+                    <dt>Sub Region:</dt>
+                    <dd>{{ c.awsRegion }}</dd>
+                  </div>
+                }
+                <div>
+                  <dt>Capital:</dt>
+                  <dd>{{ c.capital || 'N/A' }}</dd>
+                </div>
+              </dl>
+
+              <dl class="detail__facts">
+                <div>
+                  <dt>Top Level Domain:</dt>
+                  <dd>{{ view.topLevelDomain }}</dd>
+                </div>
+                <div>
+                  <dt>Currencies:</dt>
+                  <dd>{{ c.currency || 'N/A' }}</dd>
+                </div>
+                <div>
+                  <dt>Languages:</dt>
+                  <dd>{{ view.languages }}</dd>
+                </div>
+              </dl>
+            </div>
+
+            @if (view.borders.length) {
+              <div class="detail__borders">
+                <h2 class="detail__borders-title">Border Countries:</h2>
+                <ul class="detail__chips">
+                  @for (border of view.borders; track border.code) {
+                    <li>
+                      <a class="button button--small" [routerLink]="['/', border.code]">
+                        {{ border.name }}
+                      </a>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        </article>
+      }
+    }
+  }
+</section>

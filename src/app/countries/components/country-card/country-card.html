@@ -1,0 +1,29 @@
+@let c = country();
+<a class="card" [routerLink]="['/', c.code]">
+  <div class="card__flag">
+    <img
+      [src]="c.code | flagUrl: 640"
+      [alt]="'Flag of ' + c.name"
+      [attr.loading]="eager() ? 'eager' : 'lazy'"
+      width="264"
+      height="160"
+    />
+  </div>
+  <div class="card__body">
+    <h2 class="card__title">{{ c.name }}</h2>
+    <dl class="card__facts">
+      <div>
+        <dt>Phone:</dt>
+        <dd>{{ c.phone | phoneCode }}</dd>
+      </div>
+      <div>
+        <dt>Region:</dt>
+        <dd>{{ c.continent.name }}</dd>
+      </div>
+      <div>
+        <dt>Capital:</dt>
+        <dd>{{ c.capital || 'N/A' }}</dd>
+      </div>
+    </dl>
+  </div>
+</a>

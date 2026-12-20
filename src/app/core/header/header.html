@@ -1,0 +1,26 @@
+<header class="header">
+  <div class="header__inner container">
+    <a class="header__title" routerLink="/">Where in the world?</a>
+    <button
+      type="button"
+      class="header__toggle"
+      [attr.aria-pressed]="themeService.theme() === 'dark'"
+      (click)="themeService.toggle()"
+    >
+      <svg class="header__icon" viewBox="0 0 24 24" aria-hidden="true">
+        @if (themeService.theme() === 'dark') {
+          <path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        } @else {
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+            d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"
+          />
+        }
+      </svg>
+      Dark Mode
+    </button>
+  </div>
+</header>
