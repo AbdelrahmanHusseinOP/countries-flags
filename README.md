@@ -2,6 +2,14 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
 
+## Data source
+
+All country data MUST come from the [Countries GraphQL API](https://countries.trevorblades.com/graphql) only.
+
+- MUST NOT add external data sources (for example flag image CDNs or REST Countries).
+- MUST NOT derive, invent, or substitute values the API does not return (for example a top-level domain built from the country code, or "border countries" built from the continent list).
+- MUST NOT relabel an API field as a different concept (for example `awsRegion` as "Sub Region"). If a design field has no API equivalent, leave it out.
+
 ## Development server
 
 To start a local development server, run:
