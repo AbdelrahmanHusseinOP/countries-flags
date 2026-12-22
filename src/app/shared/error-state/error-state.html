@@ -1,0 +1,6 @@
+<div class="error-state" role="alert">
+  <p>{{ message() }}</p>
+  @if (retryable()) {
+    <button type="button" class="button" (click)="retry.emit()">Try again</button>
+  }
+</div>
