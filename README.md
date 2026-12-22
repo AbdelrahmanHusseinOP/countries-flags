@@ -8,6 +8,7 @@ All country data MUST come from the [Countries GraphQL API](https://countries.tr
 
 - MUST NOT add external data sources (for example flag image CDNs or REST Countries).
 - MUST NOT derive, invent, or substitute values the API does not return (for example a top-level domain built from the country code, or "border countries" built from the continent list).
+- MUST display values exactly as the API returns them. MUST NOT reformat them with custom pipes or helpers (for example adding `+` to `phone`).
 - MUST NOT relabel an API field as a different concept (for example `awsRegion` as "Sub Region"). If a design field has no API equivalent, leave it out.
 
 ## Development server
