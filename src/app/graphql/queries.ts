@@ -1,13 +1,6 @@
-import { gql } from 'apollo-angular';
+import { graphql } from './generated';
 
-import {
-  ContinentsQueryResult,
-  CountriesQueryResult,
-  CountryQueryResult,
-  CountryQueryVariables,
-} from '../countries/models/country.model';
-
-export const GET_COUNTRIES = gql<CountriesQueryResult, Record<string, never>>`
+export const GET_COUNTRIES = graphql(`
   query GetCountries {
     countries {
       code
@@ -22,9 +15,9 @@ export const GET_COUNTRIES = gql<CountriesQueryResult, Record<string, never>>`
       }
     }
   }
-`;
+`);
 
-export const GET_COUNTRY = gql<CountryQueryResult, CountryQueryVariables>`
+export const GET_COUNTRY = graphql(`
   query GetCountry($code: ID!) {
     country(code: $code) {
       code
@@ -44,13 +37,13 @@ export const GET_COUNTRY = gql<CountryQueryResult, CountryQueryVariables>`
       }
     }
   }
-`;
+`);
 
-export const GET_CONTINENTS = gql<ContinentsQueryResult, Record<string, never>>`
+export const GET_CONTINENTS = graphql(`
   query GetContinents {
     continents {
       code
       name
     }
   }
-`;
+`);

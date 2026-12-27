@@ -1,48 +1,14 @@
-export interface Continent {
-  code: string;
-  name: string;
-}
+import type {
+  GetContinentsQuery,
+  GetCountriesQuery,
+  GetCountryQuery,
+} from '../../graphql/generated/graphql';
 
-export interface Language {
-  code: string;
-  name: string;
-}
-
-export interface CountrySummary {
-  code: string;
-  name: string;
-  capital: string | null;
-  emoji: string;
-  currency: string | null;
-  phone: string;
-  continent: Continent;
-}
-
-export interface CountryDetail extends CountrySummary {
-  native: string;
-  languages: Language[];
-}
-
-export interface CountriesQueryResult {
-  countries: CountrySummary[];
-}
-
-export interface CountryQueryResult {
-  country: CountryDetail | null;
-}
-
-export interface CountryQueryVariables {
-  code: string;
-}
-
-export interface ContinentsQueryResult {
-  continents: Continent[];
-}
+export type CountrySummary = GetCountriesQuery['countries'][number];
+export type CountryDetail = NonNullable<GetCountryQuery['country']>;
+export type Continent = GetContinentsQuery['continents'][number];
 
 export interface CountryFilter {
   search: string;
   region: string;
 }
-
-export type LoadState<T> =
-  { status: 'loading' } | { status: 'error'; message: string } | { status: 'loaded'; data: T };

@@ -3,8 +3,9 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BehaviorSubject, Observable, combineLatest, map, switchMap, throwError } from 'rxjs';
 
-import { CountriesService, withLoadState } from '../../countries.service';
-import { CountryDetail, LoadState } from '../../models/country.model';
+import { LoadState, withLoadState } from '../../../shared/load-state';
+import { CountriesService } from '../../countries.service';
+import { CountryDetail } from '../../models/country.model';
 
 export interface CountryDetailView {
   country: CountryDetail;

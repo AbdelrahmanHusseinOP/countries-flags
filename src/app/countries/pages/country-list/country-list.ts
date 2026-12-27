@@ -17,8 +17,9 @@ import {
   switchMap,
 } from 'rxjs';
 
-import { CountriesService, filterCountries, withLoadState } from '../../countries.service';
-import { Continent, CountryFilter, CountrySummary, LoadState } from '../../models/country.model';
+import { LoadState, withLoadState } from '../../../shared/load-state';
+import { CountriesService, filterCountries } from '../../countries.service';
+import { Continent, CountryFilter, CountrySummary } from '../../models/country.model';
 
 export const SEARCH_DEBOUNCE_MS = 300;
 
