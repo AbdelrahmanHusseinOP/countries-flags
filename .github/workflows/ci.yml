@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      SCHEMA_PATH: https://raw.githubusercontent.com/AbdelrahmanHusseinOP/countries-flags-backend/main/src/schema/schema.graphql
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format
+      - run: npm run codegen:check
+      - run: npm test -- --watch=false
+      - run: npm run build

@@ -1,24 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { Apollo } from 'apollo-angular';
-import { Observable, OperatorFunction, catchError, map, of, startWith } from 'rxjs';
+import { Observable, map } from 'rxjs';
 
 import { GET_CONTINENTS, GET_COUNTRIES, GET_COUNTRY } from '../graphql/queries';
-import {
-  Continent,
-  CountryDetail,
-  CountryFilter,
-  CountrySummary,
-  LoadState,
-} from './models/country.model';
-
-export function withLoadState<T>(errorMessage: string): OperatorFunction<T, LoadState<T>> {
-  return (source) =>
-    source.pipe(
-      map((data): LoadState<T> => ({ status: 'loaded', data })),
-      startWith<LoadState<T>>({ status: 'loading' }),
-      catchError(() => of<LoadState<T>>({ status: 'error', message: errorMessage })),
-    );
-}
+import { Continent, CountryDetail, CountryFilter, CountrySummary } from './models/country.model';
 
 export function filterCountries(
   countries: CountrySummary[],

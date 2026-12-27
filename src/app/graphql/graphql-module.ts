@@ -4,7 +4,7 @@ import { InMemoryCache } from '@apollo/client';
 import { provideApollo } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
 
-export const COUNTRIES_API_URL = 'https://countries.trevorblades.com/graphql';
+import { environment } from '../../environments/environment';
 
 @NgModule({
   providers: [
@@ -12,7 +12,7 @@ export const COUNTRIES_API_URL = 'https://countries.trevorblades.com/graphql';
     provideApollo(() => {
       const httpLink = inject(HttpLink);
       return {
-        link: httpLink.create({ uri: COUNTRIES_API_URL }),
+        link: httpLink.create({ uri: environment.apiUrl }),
         cache: new InMemoryCache(),
       };
     }),

@@ -4,8 +4,10 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 ## Data source
 
-All country data MUST come from the [Countries GraphQL API](https://countries.trevorblades.com/graphql) only.
+All country data MUST come from the local [Countries GraphQL API](https://github.com/AbdelrahmanHusseinOP/countries-flags-backend) only. That API stores countries in Neo4j and is edited through the [Countries CMS](https://github.com/AbdelrahmanHusseinOP/countries-flags-cms). It replaced the public `countries.trevorblades.com` API and keeps the same query shape.
 
+- The API URL is set in `src/environments/environment.ts` (default `http://localhost:4000/graphql`).
+- Query result types are generated from the API's schema (see Codegen below). MUST NOT hand-write GraphQL response types.
 - MUST NOT add external data sources (for example flag image CDNs or REST Countries).
 - MUST NOT derive, invent, or substitute values the API does not return (for example a top-level domain built from the country code, or "border countries" built from the continent list).
 - MUST display values exactly as the API returns them. MUST NOT reformat them with custom pipes or helpers (for example adding `+` to `phone`).
@@ -13,13 +15,25 @@ All country data MUST come from the [Countries GraphQL API](https://countries.tr
 
 ## Development server
 
-To start a local development server, run:
+Start the backend first (Neo4j plus `npm run dev` in `countries-flags-backend`; see its README). Then run:
 
 ```bash
-ng serve
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200/`. The application reloads whenever you modify a source file.
+
+## Codegen
+
+Typed documents for the queries in `src/app/graphql/queries.ts` are generated into `src/app/graphql/generated/` and committed.
+
+```bash
+npm run codegen        # reads ../countries-flags-backend/src/schema/schema.graphql
+npm run codegen:check  # regenerate, then fail if the committed output changed
+```
+
+Set `SCHEMA_PATH` to use another schema file or URL. CI uses the schema from the backend's `main` branch on GitHub.
 
 ## Code scaffolding
 

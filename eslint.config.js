@@ -5,6 +5,7 @@ const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 
 module.exports = defineConfig([
+  { ignores: ['src/app/graphql/generated/**'] },
   {
     files: ['**/*.ts'],
     extends: [
